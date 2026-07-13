@@ -36,6 +36,20 @@ The application helps users record and manage daily expenses through a simple we
 - GitHub
 
 ---
+## 📅 Development Roadmap
+
+- [x] Create GitHub Repository
+- [x] Setup README
+- [x] Create Issues
+- [x] Create Milestone
+- [ ] Setup Flask Project
+- [ ] Create Homepage
+- [ ] Setup Database
+- [ ] Add Expense Feature
+- [ ] Edit Expense Feature
+- [ ] Delete Expense Feature
+- [ ] Dashboard
+- [ ] Statistics
 
 ## 📂 Project Status
 
