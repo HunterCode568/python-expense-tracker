@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📊 Laporan Pengeluaran</h2>
+
+        <a href="/" class="btn btn-secondary">
+            ← Kembali
+        </a>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Total Hari Ini</h5>
+                    <h3>Rp {{ total_hari|rupiah }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Total Bulan Ini</h5>
+                    <h3>Rp {{ total_bulan|rupiah }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card bg-warning shadow">
+                <div class="card-body text-center">
+                    <h5>Total Tahun Ini</h5>
+                    <h3>Rp {{ total_tahun|rupiah }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-dark text-white">
+            Ringkasan
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="35%">Kategori Pengeluaran Terbesar</th>
+                    <td>{{ kategori_terbesar }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

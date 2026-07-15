@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Edit Pengeluaran
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Edit Pengeluaran</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Pengeluaran</label>
+
+<input
+type="text"
+class="form-control"
+name="name"
+value="{{ expense.name }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Kategori</label>
+
+<select
+class="form-select"
+name="category">
+
+<option {% if expense.category == "Makanan" %}selected{% endif %}>Makanan</option>
+
+<option {% if expense.category == "Transportasi" %}selected{% endif %}>Transportasi</option>
+
+<option {% if expense.category == "Belanja" %}selected{% endif %}>Belanja</option>
+
+<option {% if expense.category == "Internet" %}selected{% endif %}>Internet</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Nominal</label>
+
+<input
+type="number"
+class="form-control"
+name="amount"
+value="{{ expense.amount }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Tanggal</label>
+
+<input
+type="date"
+class="form-control"
+name="date"
+value="{{ expense.date }}"
+required>
+
+</div>
+
+<button class="btn btn-warning">
+
+Update Data
+
+</button>
+
+</form>
+
+{% endblock %}

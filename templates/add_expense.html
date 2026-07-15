@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Tambah Pengeluaran
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Tambah Pengeluaran</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label">Nama Pengeluaran</label>
+
+<input
+type="text"
+class="form-control"
+name="name"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Kategori</label>
+
+<select
+class="form-select"
+name="category">
+
+<option>Makanan</option>
+<option>Transportasi</option>
+<option>Belanja</option>
+<option>Internet</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Nominal</label>
+
+<input
+type="number"
+class="form-control"
+name="amount"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">Tanggal</label>
+
+<input
+type="date"
+class="form-control"
+name="date"
+required>
+
+</div>
+
+<button
+class="btn btn-success">
+
+Simpan
+
+</button>
+
+</form>
+
+{% endblock %}

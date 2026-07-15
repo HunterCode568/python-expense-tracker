@@ -1,48 +1,84 @@
-# 💰 Python Expense Tracker
+# Expense Tracker
 
-A web application to manage personal expenses built with Python and Flask.
+## Deskripsi
 
----
-
-## 📌 About
-
-This project is part of my Python Web Development learning journey.
-
-The application helps users record and manage daily expenses through a simple web interface.
+Expense Tracker adalah aplikasi berbasis web yang digunakan untuk mencatat pengeluaran harian. Aplikasi ini dibuat menggunakan Python Flask dengan database SQLite.
 
 ---
 
-## 🚀 Features
+## Fitur
 
-- Add Expense
-- Edit Expense
-- Delete Expense
-- Expense Categories
-- Dashboard
-- Monthly Report
-- Expense Statistics
+- Login & Logout
+- Tambah Pengeluaran
+- Edit Pengeluaran
+- Hapus Pengeluaran
+- Dashboard Statistik
+- Pencarian Data
+- Filter Kategori
+- Sorting Data
+- Import Excel
+- Export Excel
+- Laporan Pengeluaran
+- Flash Message
+- Validasi Input
+- Halaman About
 
 ---
 
-## 🛠️ Technologies
+## Teknologi
 
 - Python
 - Flask
+- SQLAlchemy
 - SQLite
-- HTML
-- CSS
-- Bootstrap
-- Git
-- GitHub
+- Bootstrap 5
+- OpenPyXL
 
 ---
 
-## 📂 Project Status
+## Cara Menjalankan
 
-🟢 In Development
+1. Install Python
+2. Install library
+
+```bash
+pip install flask flask_sqlalchemy openpyxl
+```
+
+3. Jalankan aplikasi
+
+```bash
+python app.py
+```
+
+4. Buka browser
+
+```
+http://127.0.0.1:5000
+```
 
 ---
 
-## 👨‍💻 Author
+## Login
+
+Username
+
+```
+admin
+```
+
+Password
+
+```
+12345
+```
+
+---
+
+## Developer
 
 Muhamad Rizky Ramadan
+
+Universitas Trilogi
+
+Program Studi Teknik Informatika
