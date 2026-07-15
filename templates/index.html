@@ -1,27 +1,265 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
+{% block content %}
+<div class="container mt-4">
 
-<meta charset="UTF-8">
+    <div>
 
-<title>Expense Tracker</title>
+    <div>
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/style.css') }}">
+    <a href="/add" class="btn btn-primary btn-lg me-2">
+        + Tambah Pengeluaran
+    </a>
 
-</head>
+    <a href="/export" class="btn btn-success btn-lg me-2">
+        📥 Export Excel
+    </a>
 
-<body>
+    <a href="/import" class="btn btn-warning btn-lg me-2">
+        📤 Import Excel
+    </a>
 
-    <h1>💰 Expense Tracker</h1>
+    <a href="/laporan" class="btn btn-info btn-lg me-2">
+        📊 Laporan
+    </a>
 
-    <h2>Selamat Datang</h2>
+    <a href="/logout" class="btn btn-danger">
+        Logout
+    </a>
 
-    <p>
-        Website pertama saya menggunakan Flask.
-    </p>
+</div>
+    
+</div>
 
-</body>
+    <!-- CARD -->
+<div class="row">
 
-</html>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5>Total Pengeluaran</h5>
+                <h3>Rp {{ total_pengeluaran|rupiah }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5>Jumlah Transaksi</h5>
+                <h3>{{ jumlah_transaksi }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body">
+                <h5>Pengeluaran Terbesar</h5>
+                <h3>Rp {{ pengeluaran_terbesar|rupiah }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5>Pengeluaran Terkecil</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="card bg-warning shadow">
+            <div class="card-body text-center">
+                <h5>Rata-rata Pengeluaran</h5>
+                <h3>Rp {{ rata_rata|rupiah }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <!-- TABEL -->
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-secondary text-white">
+            <h3>Daftar Pengeluaran</h3>
+        </div>
+
+        <div class="card-body">
+
+    <!-- SEARCH + FILTER + SORT -->
+<form method="GET" class="mb-3">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Cari nama pengeluaran..."
+                value="{{ request.args.get('search','') }}">
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="category" class="form-select">
+
+                <option value="">Semua Kategori</option>
+                <option value="Makanan">Makanan</option>
+                <option value="Transportasi">Transportasi</option>
+                <option value="Belanja">Belanja</option>
+                <option value="Lainnya">Lainnya</option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <select name="sort" class="form-select">
+
+                <option value="">Urutkan Data</option>
+                <option value="terbaru">Data Terbaru</option>
+                <option value="terlama">Data Terlama</option>
+                <option value="besar">Nominal Terbesar</option>
+                <option value="kecil">Nominal Terkecil</option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100">
+
+                Terapkan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Kategori</th>
+                        <th>Nominal</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+    {% if expenses %}
+
+        {% for expense in expenses %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ expense.name }}</td>
+
+                        <td>
+
+                            {% if expense.category == "Makanan" %}
+
+                            <span class="badge bg-success">
+                                {{ expense.category }}
+                            </span>
+
+                            {% elif expense.category == "Transportasi" %}
+
+                            <span class="badge bg-primary">
+                                {{ expense.category }}
+                            </span>
+
+                            {% elif expense.category == "Belanja" %}
+
+                            <span class="badge bg-warning text-dark">
+                                {{ expense.category }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ expense.category }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            Rp {{ expense.amount|rupiah }}
+                        </td>
+
+                        <td>
+                            {{ expense.date }}
+                        </td>
+
+                        <td>
+
+                            <a href="/edit/{{ expense.id }}"
+                               class="btn btn-warning btn-sm">
+
+                                ✏ Edit
+
+                            </a>
+
+                            <a href="/delete/{{ expense.id }}"
+                            class="btn btn-danger btn-sm"onclick="return confirm('Apakah Anda yakin ingin menghapus pengeluaran {{ expense.name }}?')">
+                            
+                            🗑 Hapus
+                        </a>
+                        </td>
+
+                    </tr>
+
+                                        {% endfor %}
+
+{% else %}
+
+<tr>
+
+    <td colspan="6" class="text-center text-muted py-4">
+
+        <h5>📂 Belum ada data pengeluaran</h5>
+
+        <p>Silakan klik tombol <b>Tambah Pengeluaran</b> untuk menambahkan data pertama.</p>
+
+    </td>
+
+</tr>
+
+{% endif %}
+
+</tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
